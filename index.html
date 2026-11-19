@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Mathematics and AI Seminar</title>
+<meta name="description" content="Seminar on Quantum Mathematics and Artificial Intelligence — Kansas State University M-Center and the CayleyPy team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #071633;
+    --bg-2: #0c2149;
+    --card: #0f2756;
+    --line: rgba(160, 190, 240, 0.18);
+    --text: #e9eef8;
+    --muted: #a9b8d6;
+    --gold: #d8b86a;
+    --blue: #7fa7e8;
+    --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 80% -10%, #12306a 0%, transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  a { color: var(--blue); }
+  a:hover { color: #a9c6f5; }
+
+  .banner { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: cover; object-position: center 45%; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  header.intro { padding: 48px 0 24px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin: 0 0 12px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(32px, 5vw, 48px); line-height: 1.15;
+    margin: 0 0 20px;
+  }
+  .intro p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+  .intro strong { color: var(--text); font-weight: 600; }
+
+  .yt {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 12px; padding: 11px 18px;
+    border: 1px solid var(--gold); border-radius: 999px;
+    color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px;
+    transition: background .15s ease;
+  }
+  .yt:hover { background: rgba(216, 184, 106, 0.12); color: var(--text); }
+  .yt svg { width: 22px; height: 22px; flex: none; }
+
+  h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 28px;
+    margin: 40px 0 18px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .talk {
+    display: grid; grid-template-columns: 112px 1fr; gap: 28px;
+    background: linear-gradient(180deg, var(--card), var(--bg-2));
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px;
+  }
+  .date {
+    text-align: center; align-self: start;
+    border: 1px solid rgba(216, 184, 106, 0.45); border-radius: 10px;
+    padding: 12px 6px 14px;
+  }
+  .date .mon { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .date .day { font-family: var(--serif); font-size: 46px; line-height: 1.05; }
+  .date .yr { font-size: 13px; color: var(--muted); }
+  .date .time { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+
+  .talk h3 {
+    font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25;
+    margin: 0 0 8px;
+  }
+  .speaker { margin: 0 0 18px; color: var(--muted); }
+  .speaker b { color: var(--text); font-weight: 600; }
+  .when { margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+  .abstract-label {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin: 0 0 6px;
+  }
+  .abstract p { margin: 0 0 12px; }
+  .abstract p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 56px; padding: 28px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px;
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+
+  @media (max-width: 600px) {
+    header.intro { padding-top: 32px; }
+    .wrap { padding: 0 16px; }
+    .talk { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+    .date { display: flex; align-items: baseline; justify-content: center; gap: 10px; text-align: left; }
+    .date .day { font-size: 32px; }
+    .date .time { margin: 0; padding: 0 0 0 10px; border-top: 0; border-left: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<img class="banner" src="assets/banner.webp" width="2000" height="1125"
+     alt="CayleyPy and M-Center, Kansas State University — Quantum Mathematics and Artificial Intelligence">
+
+<main class="wrap">
+  <header class="intro">
+    <p class="eyebrow">CayleyPy · M-Center, Kansas State University</p>
+    <h1>Seminar: Quantum Mathematics and Artificial Intelligence</h1>
+    <p>Led by <strong>Prof. Yan Soibelman</strong> (Department of Mathematics, Kansas State University) and the international <strong>CayleyPy</strong> team (Alexander Chervov, Fedor Levkovich-Maslyuk, Andrei Smolensky, Alexander Soibelman, et al.).</p>
+    <p>The seminar will explore emerging frontiers at the intersection of fundamental mathematics, mathematical physics, artificial intelligence, and quantum computing, with a particular focus on the CayleyPy AI-holography research program, while remaining open to broader developments in these fields.</p>
+    <a class="yt" href="https://www.youtube.com/@MCPseminar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+      Watch on YouTube · @MCPseminar
+    </a>
+  </header>
+
+  <section aria-labelledby="upcoming">
+    <h2 id="upcoming">Upcoming talk</h2>
+
+    <article class="talk">
+      <div class="date" aria-hidden="true">
+        <div class="mon">Dec</div>
+        <div class="day">2</div>
+        <div class="yr">2026</div>
+        <div class="time">2:30 pm<br><span style="font-weight:400;color:var(--muted);font-size:12px">CST</span></div>
+      </div>
+
+      <div>
+        <h3>CayleyPy: From Rubik’s Cube to Holographic Duality in AI</h3>
+        <p class="speaker"><b>Alexander Chervov</b> (CayleyPy)</p>
+        <p class="when">Wednesday, December 2, 2026 · 2:30 pm Central Time (Kansas, UTC−6) · 20:30 UTC</p>
+
+        <div class="abstract">
+          <p class="abstract-label">Abstract</p>
+          <p>Starting from Rubik’s Cube and pathfinding on enormous Cayley graphs with up to 10<sup>100</sup> vertices, I will introduce CayleyPy, a research project combining AI, group theory, and mathematical physics. Neural networks and large-scale search enable efficient discrete optimisation and the discovery of new mathematical conjectures, while CayleyPy-AutoProof harnesses modern LLMs to develop proofs.</p>
+          <p>We present AI-holography, a programme inspired by holographic string dualities (AdS/CFT). Its central hypothesis is that strings holographically dual to system states could provide optimal embeddings, paving the way for more effective, broadly applicable AI methods grounded in mathematics and mathematical physics.</p>
+          <p>We will survey our results, including new conjectures, proposed constructions, and progress toward proofs. Our roadmap begins with Cayley graphs of symmetric groups, extends to more complicated groups arising in quantum computing, and ultimately aims to bring these ideas to general AI systems.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="https://www.youtube.com/@MCPseminar" target="_blank" rel="noopener">YouTube channel</a>
+      <a href="https://github.com/cayleypy/cayleypy" target="_blank" rel="noopener">CayleyPy on GitHub</a>
+      <a href="https://cayleypy.github.io/cayleypy-docs/" target="_blank" rel="noopener">CayleyPy documentation</a>
+    </nav>
+    Quantum Mathematics and Artificial Intelligence · M-Center, Kansas State University &amp; the CayleyPy team
+  </footer>
+</main>
+
+</body>
+</html>
